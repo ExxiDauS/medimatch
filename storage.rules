@@ -1,0 +1,12 @@
+rules_version = '2';
+// Medimatch Option B Firebase Storage Rules
+// Pursuant to Option B constraints, Firebase Storage is deactivated/disabled.
+// All access is denied by default. No file uploads or reads are allowed.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

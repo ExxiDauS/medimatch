@@ -1,0 +1,60 @@
+import { NeedCategoryInfo } from '../types';
+
+export const NEED_CATEGORIES: NeedCategoryInfo[] = [
+  {
+    id: 'movement_rehab',
+    titleTh: 'ฟื้นฟูการเคลื่อนไหวและการทรงตัว',
+    description: 'สำหรับผู้ป่วยหลอดเลือดสมอง (Stroke) ผู้ป่วยหลังผ่าตัดกระดูก/ข้อ หรือผู้สูงอายุที่มีปัญหาการเดินและทรงตัว',
+    recommendedProfessions: ['physical_therapist', 'occupational_therapist'],
+    recommendedProfessionTitles: ['นักกายภาพบำบัด', 'นักกิจกรรมบำบัด'],
+    iconName: 'Activity',
+  },
+  {
+    id: 'daily_activities',
+    titleTh: 'ฝึกทักษะทำกิจวัตรประจำวันและกล้ามเนื้อมัดเล็ก',
+    description: 'สำหรับเด็กที่มีพัฒนาการช้า หรือผู้สูงอายุที่ต้องการฝึกการหยิบจับ แต่งตัว ทานอาหาร และปรับสภาพบ้าน',
+    recommendedProfessions: ['occupational_therapist', 'physical_therapist'],
+    recommendedProfessionTitles: ['นักกิจกรรมบำบัด', 'นักกายภาพบำบัด'],
+    iconName: 'UserCheck',
+  },
+  {
+    id: 'speech_swallowing',
+    titleTh: 'ฝึกการพูด การสื่อความหมาย และการกลืน',
+    description: 'สำหรับผู้มีปัญหาออกเสียง พูดไม่ชัด สื่อความหมายลำบาก หรือมีอาการกลืนสำลักหลังเจ็บป่วย',
+    recommendedProfessions: ['speech_therapist'],
+    recommendedProfessionTitles: ['นักแก้ไขความผิดปกติของการสื่อความหมาย'],
+    iconName: 'MessageSquare',
+  },
+  {
+    id: 'nursing_care',
+    titleTh: 'การดูแลทางการพยาบาลและหัตถการที่บ้าน',
+    description: 'การวัดสัญญาณชีพ ให้ยา ทำแผล สายอาหาร สายปัสสาวะ หรือพยาบาลเฝ้าไข้ดูแลใกล้ชิด',
+    recommendedProfessions: ['registered_nurse', 'practical_nurse'],
+    recommendedProfessionTitles: ['พยาบาลวิชาชีพ', 'ผู้ช่วยพยาบาล'],
+    iconName: 'HeartPulse',
+  },
+  {
+    id: 'daily_caregiver',
+    titleTh: 'ผู้ช่วยดูแลและเฝ้าไข้ในชีวิตประจำวัน',
+    description: 'ช่วยสระผม เช็ดตัว พลิกตัว ป้อนอาหาร พยุงเดิน และเป็นเพื่อนผู้สูงอายุติดเตียงหรือติดบ้าน',
+    recommendedProfessions: ['practical_nurse', 'registered_nurse'],
+    recommendedProfessionTitles: ['ผู้ช่วยพยาบาล', 'พยาบาลวิชาชีพ'],
+    iconName: 'Users',
+  },
+  {
+    id: 'home_lab_specimen',
+    titleTh: 'เจาะเลือดและเก็บสิ่งส่งตรวจถึงบ้าน',
+    description: 'บริการเจาะเลือด เก็บปัสสาวะ/อุจจาระ ส่งแล็บตรวจวิเคราะห์ตามคำสั่งแพทย์ สะดวกไม่ต้องเดินทาง',
+    recommendedProfessions: ['medical_technologist', 'registered_nurse'],
+    recommendedProfessionTitles: ['นักเทคนิคการแพทย์', 'พยาบาลวิชาชีพ'],
+    iconName: 'TestTube',
+  },
+  {
+    id: 'unsure_guidance',
+    titleTh: 'ยังไม่แน่ใจและต้องการคำแนะนำเบื้องต้น',
+    description: 'ประเมินความต้องการของผู้รับบริการร่วมกับระบบเพื่อเลือกวิชาชีพสุขภาพที่เหมาะสมที่สุด',
+    recommendedProfessions: ['registered_nurse', 'physical_therapist', 'occupational_therapist'],
+    recommendedProfessionTitles: ['พยาบาลวิชาชีพ', 'นักกายภาพบำบัด', 'นักกิจกรรมบำบัด'],
+    iconName: 'HelpCircle',
+  },
+];

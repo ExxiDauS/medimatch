@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Account",
+      "description": "Core user authentication record and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["professional", "organization", "family"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "accountType"]
+    },
+    "OrganizationPublicProfile": {
+      "title": "Organization Public Profile",
+      "description": "Public health facility or employer details",
+      "type": "object",
+      "properties": {
+        "organizationUid": { "type": "string" },
+        "orgName": { "type": "string" },
+        "orgType": { "type": "string", "enum": ["hospital", "clinic", "care_center", "agency", "organization"] },
+        "province": { "type": "string" },
+        "district": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["not_submitted", "pending", "approved", "changes_requested", "expired"] }
+      },
+      "required": ["organizationUid", "orgName", "orgType"]
+    },
+    "OrganizationPrivateProfile": {
+      "title": "Organization Private Profile",
+      "description": "Private tax ID, contact phone, facility registration info",
+      "type": "object",
+      "properties": {
+        "organizationUid": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "licenseNo": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["organizationUid", "contactPhone"]
+    },
+    "FamilyPrivateProfile": {
+      "title": "Family Private Profile",
+      "description": "Private contact details and home care needs",
+      "type": "object",
+      "properties": {
+        "familyUid": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "province": { "type": "string" },
+        "district": { "type": "string" }
+      },
+      "required": ["familyUid", "contactPhone"]
+    },
+    "ProfessionalPublicProfile": {
+      "title": "Professional Public Profile",
+      "description": "Public professional bio, skills, anonymized name, and verification status",
+      "type": "object",
+      "properties": {
+        "professionalUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "profession": { "type": "string" },
+        "professionTitleTh": { "type": "string" },
+        "yearsOfExperience": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["not_submitted", "pending", "approved", "changes_requested", "expired"] },
+        "isPublic": { "type": "boolean" },
+        "consentGiven": { "type": "boolean" },
+        "locationsServed": { "type": "array" }
+      },
+      "required": ["professionalUid", "profession", "verificationStatus"]
+    },
+    "ProfessionalPrivateProfile": {
+      "title": "Professional Private Profile",
+      "description": "Private license number, full name, phone number, and ID details",
+      "type": "object",
+      "properties": {
+        "professionalUid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["professionalUid", "fullName"]
+    },
+    "DocumentMetadata": {
+      "title": "Document Metadata",
+      "description": "Metadata for submitted credentials without binary file payloads (Option B)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userUid": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "accountType": { "type": "string" },
+        "documentType": { "type": "string", "enum": ["id_card", "professional_license", "facility_license"] },
+        "fileName": { "type": "string" },
+        "fileSize": { "type": "string" },
+        "fileType": { "type": "string" },
+        "uploadedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["not_submitted", "pending", "approved", "changes_requested", "expired"] },
+        "reviewNotes": { "type": "string" },
+        "isSampleData": { "type": "boolean" }
+      },
+      "required": ["id", "userUid", "documentType", "fileName", "status"]
+    },
+    "Job": {
+      "title": "Job Posting",
+      "description": "Job posting created by organization employers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationUid": { "type": "string" },
+        "title": { "type": "string" },
+        "profession": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed", "cancelled", "suspended"] },
+        "postedDate": { "type": "string" }
+      },
+      "required": ["id", "organizationUid", "title", "profession", "status"]
+    },
+    "ServiceRequest": {
+      "title": "Home Care Service Request",
+      "description": "Homecare service request created by family users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "familyUid": { "type": "string" },
+        "title": { "type": "string" },
+        "primaryNeedCategory": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed", "cancelled"] }
+      },
+      "required": ["id", "familyUid", "title", "status"]
+    },
+    "Application": {
+      "title": "Job/Request Application",
+      "description": "Application submitted by healthcare professional to job or service request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["job", "service_request"] },
+        "jobId": { "type": "string" },
+        "serviceRequestId": { "type": "string" },
+        "organizationUid": { "type": "string" },
+        "familyUid": { "type": "string" },
+        "applicantUid": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "reviewing", "interview", "accepted", "rejected", "withdrawn"] },
+        "submittedAt": { "type": "string" }
+      },
+      "required": ["id", "applicantUid", "targetType", "status"]
+    },
+    "Invitation": {
+      "title": "Direct Work Invitation",
+      "description": "Invitation sent by employer or family to healthcare professional",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderType": { "type": "string", "enum": ["organization", "family"] },
+        "senderUid": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled"] }
+      },
+      "required": ["id", "senderUid", "recipientUid", "status"]
+    },
+    "NotificationItem": {
+      "title": "In-App Notification",
+      "description": "Targeted notification item for specific recipient user UID",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "message"]
+    },
+    "ConsentRecord": {
+      "title": "User Consent Record",
+      "description": "User consent declarations for terms, privacy, and voluntary background check",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string" },
+        "termsAccepted": { "type": "boolean" },
+        "privacyAccepted": { "type": "boolean" },
+        "backgroundCheckConsent": { "type": "boolean" },
+        "acceptedAt": { "type": "string" }
+      },
+      "required": ["userUid", "termsAccepted", "privacyAccepted"]
+    },
+    "AuditLog": {
+      "title": "System Audit Log",
+      "description": "System event audit trail (Option B: Requires trusted backend)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "action": { "type": "string" },
+        "targetResource": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "actorUid", "action"]
+    },
+    "SystemConfig": {
+      "title": "System Configuration & Aggregates",
+      "description": "Aggregate statistics and system level configurations for reviewer views",
+      "type": "object",
+      "properties": {
+        "configKey": { "type": "string" },
+        "workforceStats": { "type": "object" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["configKey"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents"
+    },
+    "/organizationPublicProfiles/{orgId}": {
+      "schema": "OrganizationPublicProfile",
+      "description": "Public organization profiles"
+    },
+    "/organizationPrivateProfiles/{orgId}": {
+      "schema": "OrganizationPrivateProfile",
+      "description": "Private organization contact and tax information"
+    },
+    "/familyPrivateProfiles/{familyId}": {
+      "schema": "FamilyPrivateProfile",
+      "description": "Private family profile"
+    },
+    "/professionalPublicProfiles/{profId}": {
+      "schema": "ProfessionalPublicProfile",
+      "description": "Public professional profiles"
+    },
+    "/professionalPrivateProfiles/{profId}": {
+      "schema": "ProfessionalPrivateProfile",
+      "description": "Private professional license and contact information"
+    },
+    "/documentMetadata/{docId}": {
+      "schema": "DocumentMetadata",
+      "description": "Metadata for submitted verification documents"
+    },
+    "/jobs/{jobId}": {
+      "schema": "Job",
+      "description": "Job postings"
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": "ServiceRequest",
+      "description": "Home care service requests"
+    },
+    "/applications/{appId}": {
+      "schema": "Application",
+      "description": "Job and service request applications"
+    },
+    "/invitations/{invId}": {
+      "schema": "Invitation",
+      "description": "Direct job and care invitations"
+    },
+    "/notifications/{notifId}": {
+      "schema": "NotificationItem",
+      "description": "User notifications"
+    },
+    "/consentRecords/{consentId}": {
+      "schema": "ConsentRecord",
+      "description": "User consent and terms records"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "System audit logs (Read-only for clients)"
+    },
+    "/systemConfig/{configKey}": {
+      "schema": "SystemConfig",
+      "description": "System configuration and aggregate metrics"
+    }
+  }
+}

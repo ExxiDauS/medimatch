@@ -1,0 +1,6 @@
+{
+  "name": "Medimatch",
+  "description": "แพลตฟอร์มเชื่อมผู้ว่าจ้างกับบุคลากรสุขภาพในประเทศไทย (Healthcare Workforce Marketplace)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
