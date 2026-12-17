@@ -92,13 +92,6 @@ export const Navbar: React.FC = () => {
             >
               Admin
             </Link>
-            <Link
-              to="/association-preview/dashboard"
-              className="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition"
-              title="เข้าชมระบบ Association Reviewer (ข้อมูลสาธิต)"
-            >
-              สมาคม
-            </Link>
           </nav>
 
           {/* Desktop Auth Section */}
